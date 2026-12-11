@@ -1,0 +1,301 @@
+{
+  "info": {
+    "name": "ZTransit – Chennai Public Transport Assistant",
+    "_postman_id": "a7b6c9e2-4f13-4d91-9b2a-82c5a1e91001",
+    "description": "Collection of genuine Transitland REST v2, OpenStreetMap Nominatim, and OpenStreetMap Overpass API requests used by ZTransit.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://transit.land/api/v2/rest",
+      "type": "string"
+    },
+    {
+      "key": "apikey",
+      "value": "YOUR_TRANSITLAND_API_KEY",
+      "type": "string"
+    },
+    {
+      "key": "nominatimBaseUrl",
+      "value": "https://nominatim.openstreetmap.org",
+      "type": "string"
+    },
+    {
+      "key": "overpassBaseUrl",
+      "value": "https://overpass.openstreetmap.fr/api/interpreter",
+      "type": "string"
+    },
+    {
+      "key": "stopKey",
+      "value": "s-tdr1y-chennaicentral",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Transitland - Nearby Stops (Chennai Central)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/stops?lat=13.0827&lon=80.2707&radius=1000&limit=20&apikey={{apikey}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["stops"],
+          "query": [
+            { "key": "lat", "value": "13.0827" },
+            { "key": "lon", "value": "80.2707" },
+            { "key": "radius", "value": "1000" },
+            { "key": "limit", "value": "20" },
+            { "key": "apikey", "value": "{{apikey}}" }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Response contains stops array', function () {",
+              "  var jsonData = pm.response.json();",
+              "  pm.expect(jsonData).to.have.property('stops');",
+              "  pm.expect(jsonData.stops).to.be.an('array').that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Transitland - Search Routes (Chennai)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/routes?lat=13.0827&lon=80.2707&radius=25000&search=29C&limit=20&apikey={{apikey}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["routes"],
+          "query": [
+            { "key": "lat", "value": "13.0827" },
+            { "key": "lon", "value": "80.2707" },
+            { "key": "radius", "value": "25000" },
+            { "key": "search", "value": "29C" },
+            { "key": "limit", "value": "20" },
+            { "key": "apikey", "value": "{{apikey}}" }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Response contains non-empty routes array', function () {",
+              "  var jsonData = pm.response.json();",
+              "  pm.expect(jsonData).to.have.property('routes');",
+              "  pm.expect(jsonData.routes).to.be.an('array').that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Transitland - Stop Departures",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/stops/{{stopKey}}/departures?next=3600&apikey={{apikey}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["stops", "{{stopKey}}", "departures"],
+          "query": [
+            { "key": "next", "value": "3600" },
+            { "key": "apikey", "value": "{{apikey}}" }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Response contains stops array', function () {",
+              "  var jsonData = pm.response.json();",
+              "  pm.expect(jsonData).to.have.property('stops');",
+              "  pm.expect(jsonData.stops).to.be.an('array').that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Nominatim - Place Search (Chennai Bias)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "User-Agent",
+            "value": "ZTransit-Chennai/1.0 (https://transit.land)"
+          }
+        ],
+        "url": {
+          "raw": "{{nominatimBaseUrl}}/search?q=Chennai+Central&format=jsonv2&addressdetails=1&limit=5&countrycodes=in&viewbox=80.02,13.28,80.36,12.80",
+          "host": ["{{nominatimBaseUrl}}"],
+          "path": ["search"],
+          "query": [
+            { "key": "q", "value": "Chennai Central" },
+            { "key": "format", "value": "jsonv2" },
+            { "key": "addressdetails", "value": "1" },
+            { "key": "limit", "value": "5" },
+            { "key": "countrycodes", "value": "in" },
+            { "key": "viewbox", "value": "80.02,13.28,80.36,12.80" }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Response returns non-empty place list', function () {",
+              "  var jsonData = pm.response.json();",
+              "  pm.expect(jsonData).to.be.an('array').that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Overpass Fallback - Nearby Bus Stops (Chennai Central)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          },
+          {
+            "key": "User-Agent",
+            "value": "ZTransit-Chennai/1.0"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "data",
+              "value": "[out:json][timeout:15];node[\"highway\"=\"bus_stop\"](around:600,13.0827,80.2707);out body 20;"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{overpassBaseUrl}}",
+          "host": ["{{overpassBaseUrl}}"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Response contains non-empty elements array', function () {",
+              "  var jsonData = pm.response.json();",
+              "  pm.expect(jsonData).to.have.property('elements');",
+              "  pm.expect(jsonData.elements).to.be.an('array').that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Overpass Fallback - Chennai MTC Bus Routes",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          },
+          {
+            "key": "User-Agent",
+            "value": "ZTransit-Chennai/1.0"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "data",
+              "value": "[out:json][timeout:15];relation[\"type\"=\"route\"][\"route\"=\"bus\"][\"ref\"~\"29C\",i](12.82,80.02,13.28,80.36);out tags 10;"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{overpassBaseUrl}}",
+          "host": ["{{overpassBaseUrl}}"]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status code is 200', function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Response contains non-empty elements array', function () {",
+              "  var jsonData = pm.response.json();",
+              "  pm.expect(jsonData).to.have.property('elements');",
+              "  pm.expect(jsonData.elements).to.be.an('array').that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

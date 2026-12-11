@@ -1,0 +1,6 @@
+{
+  "name": "ZTransit – Chennai Public Transport Assistant",
+  "description": "Real-time Chennai bus stop finder, route explorer, departure board, and journey planner powered by Transitland v2, OpenStreetMap Nominatim, and Overpass API.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

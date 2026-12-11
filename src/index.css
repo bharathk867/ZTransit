@@ -1,0 +1,43 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-sans: "DM Sans", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Ensure Leaflet OpenStreetMap tiles and controls adapt cleanly in dark mode */
+.dark .leaflet-tile-pane {
+  filter: brightness(0.78) invert(1) contrast(1.05) hue-rotate(200deg) saturate(0.35) brightness(0.92);
+}
+
+.dark .leaflet-control-zoom a,
+.dark .leaflet-control-attribution {
+  background-color: rgba(15, 23, 42, 0.9);
+  color: #cbd5e1;
+  border-color: #334155;
+}
+
+.dark .leaflet-control-attribution a {
+  color: #60a5fa;
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  z-index: 1;
+}
